@@ -190,7 +190,7 @@ def build_deck():
     p_m3.space_before = Pt(4)
 
     p_m4 = tf_m.add_paragraph()
-    p_m4.text = "• GitHub Repository: https://github.com/aarohwankhade/AI-Powered-Study-Planner"
+    p_m4.text = "• GitHub Repository: https://github.com/aarohwankh-dotcom/AarohWankhade-150096726175-ai-powered-study-planner"
     p_m4.font.size = Pt(13)
     p_m4.font.color.rgb = COLOR_PRIMARY
     p_m4.space_before = Pt(4)
@@ -611,7 +611,7 @@ def build_deck():
                  "✓ 1. Project Prompt Documentation (PROJECT_PROMPT_DOCUMENTATION.md): Complete prompt anatomy, multi-stage chains, evolution log, and evaluation.",
                  "✓ 2. Project Presentation PPT (Project_Presentation_Study_Planner.pptx): 12-slide executive technical deck.",
                  "✓ 3. Project GitHub Repository: Full source code, test suite, database schema, and deployment configs.",
-                 "• GitHub Link: https://github.com/aarohwankhade/AI-Powered-Study-Planner",
+                 "• GitHub Link: https://github.com/aarohwankh-dotcom/AarohWankhade-150096726175-ai-powered-study-planner",
                  "• Student: Aaroh Wankhade (150096726175)"
              ],
              tag="Deliverables Verified", accent_color=COLOR_ACCENT)

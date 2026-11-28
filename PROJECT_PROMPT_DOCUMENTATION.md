@@ -14,7 +14,7 @@
 | **Project Title** | AI-Powered Study Planner |
 | **Project Scope** | Generate a personalized study schedule using subjects, exam dates, available hours, and topic difficulty. |
 | **Primary Deliverable Output** | Personalized, conflict-free, cognitively balanced study plan |
-| **GitHub Repository** | `https://github.com/aarohwankhade/AI-Powered-Study-Planner` |
+| **GitHub Repository** | `https://github.com/aarohwankh-dotcom/AarohWankhade-150096726175-ai-powered-study-planner` |
 
 ---
 
