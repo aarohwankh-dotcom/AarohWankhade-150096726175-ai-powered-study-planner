@@ -11,7 +11,7 @@
 - **Primary Deliverables:**
   1. 📄 **Project Prompt Documentation:** [`PROJECT_PROMPT_DOCUMENTATION.md`](PROJECT_PROMPT_DOCUMENTATION.md)
   2. 📑 **Official Academic Project Report (PDF):** [`Project_Report_AI_Powered_Study_Planner.pdf`](Project_Report_AI_Powered_Study_Planner.pdf)
-  3. 📊 **Project Presentation Deck (PPTX):** [`Project_Presentation_Study_Planner.pptx`](Project_Presentation_Study_Planner.pptx) *(Browser slides: [`Project_Presentation_Slides.html`](Project_Presentation_Slides.html))*
+  3. 📊 **Project Presentation Deck (PPTX):** [`AI_Study_Planner_Collage_Style.pptx`](AI_Study_Planner_Collage_Style.pptx)
   4. 🌐 **Project GitHub Repository:** [`https://github.com/aarohwankh-dotcom/AarohWankhade-150096726175-ai-powered-study-planner`](https://github.com/aarohwankh-dotcom/AarohWankhade-150096726175-ai-powered-study-planner)
 
 ---
