@@ -4,6 +4,18 @@
 
 ---
 
+## 📋 Course Submission Deliverables
+- **Student Name:** Aaroh Wankhade (Student ID: `150096726175`)
+- **Institution:** ITM Skills University (B.Tech Computer Science Engineering)
+- **Course:** AI Tools & Prompt Engineering (Semester III)
+- **Primary Deliverables:**
+  1. 📄 **Project Prompt Documentation:** [`PROJECT_PROMPT_DOCUMENTATION.md`](PROJECT_PROMPT_DOCUMENTATION.md)
+  2. 📑 **Official Academic Project Report (PDF):** [`Project_Report_AI_Powered_Study_Planner.pdf`](Project_Report_AI_Powered_Study_Planner.pdf)
+  3. 📊 **Project Presentation Deck (PPTX):** [`Project_Presentation_Study_Planner.pptx`](Project_Presentation_Study_Planner.pptx) *(Browser slides: [`Project_Presentation_Slides.html`](Project_Presentation_Slides.html))*
+  4. 🌐 **Project GitHub Repository:** [`https://github.com/aarohwankh-dotcom/AarohWankhade-150096726175-ai-powered-study-planner`](https://github.com/aarohwankh-dotcom/AarohWankhade-150096726175-ai-powered-study-planner)
+
+---
+
 ## 1. Project Introduction & Problem Statement
 Students constantly juggle multiple academic courses, looming examination deadlines, varying topic complexities, and fluctuating daily availability. Traditional calendar apps and static timetables fail because they lack cognitive load balancing, cannot adapt to real student constraints, and randomly distribute work without prioritizing urgent examinations.
 
