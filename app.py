@@ -56,16 +56,21 @@ def main():
 
         # Handle programmatic navigation
         default_idx = 0
-        if "nav_to" in st.session_state:
+        nav_options = [
+            "Dashboard",
+            "My Subjects",
+            "My Topics",
+            "Exam Schedule",
+            "Study Planner",
+            "Settings"
+        ]
+        
+        # Check URL query param first
+        page_param = st.query_params.get("page")
+        if page_param and page_param in nav_options:
+            default_idx = nav_options.index(page_param)
+        elif "nav_to" in st.session_state:
             target_nav = st.session_state.pop("nav_to")
-            nav_options = [
-                "Dashboard",
-                "My Subjects",
-                "My Topics",
-                "Exam Schedule",
-                "Study Planner",
-                "Settings"
-            ]
             if target_nav in nav_options:
                 default_idx = nav_options.index(target_nav)
 

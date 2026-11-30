@@ -58,26 +58,24 @@ def render_exam_schedule_page(student_id: int):
             else:
                 countdown_label = f"{days} days remaining"
 
-            st.markdown(f"""
-            <div class="sp-card" style="margin-bottom: 1rem;">
-                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.75rem;">
-                    <div>
-                        <h3 style="margin: 0; font-size: 1.35rem; color: #ffffff;">{exam['subject_name']}</h3>
-                        <span style="font-size: 0.85rem; color: #94a3b8;">{exam.get('notes') or 'Standard Examination'}</span>
-                    </div>
-                    <div style="text-align: right;">
-                        <span class="countdown-pill">{countdown_label}</span>
-                    </div>
-                </div>
-                <div style="display: flex; gap: 2rem; font-size: 0.9rem; color: #cbd5e1; border-top: 1px solid rgba(255,255,255,0.06); padding-top: 0.75rem;">
-                    <span>📅 Scheduled Date: <strong style="color: #ffffff;">{exam['exam_date']}</strong></span>
-                    <span>⚡ Urgency: <span class="badge {badge_class}">{urgency}</span></span>
-                    <span>📚 Enrolled Topics: <strong style="color: #a5b4fc;">{exam['topic_count']}</strong></span>
-                    <span>⏱️ Total Workload: <strong style="color: #a5b4fc;">{exam['required_study_hours']} hrs</strong></span>
-                    {f"<span>🎯 Target: <strong>{exam['target_score']}</strong></span>" if exam.get('target_score') else ""}
-                </div>
-            </div>
-            """, unsafe_allow_html=True)
+            target_badge = f'<span>🎯 Target: <strong>{exam["target_score"]}</strong></span>' if exam.get("target_score") else ""
+            card_html = (
+                f'<div class="sp-card" style="margin-bottom: 1rem;">'
+                f'<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.75rem;">'
+                f'<div><h3 style="margin: 0; font-size: 1.35rem; color: #ffffff;">{exam["subject_name"]}</h3>'
+                f'<span style="font-size: 0.85rem; color: #94a3b8;">{exam.get("notes") or "Standard Examination"}</span></div>'
+                f'<div style="text-align: right;"><span class="countdown-pill">{countdown_label}</span></div>'
+                f'</div>'
+                f'<div style="display: flex; flex-wrap: wrap; gap: 1.5rem; font-size: 0.9rem; color: #cbd5e1; border-top: 1px solid rgba(255,255,255,0.06); padding-top: 0.75rem;">'
+                f'<span>📅 Scheduled Date: <strong style="color: #ffffff;">{exam["exam_date"]}</strong></span>'
+                f'<span>⚡ Urgency: <span class="badge {badge_class}">{urgency}</span></span>'
+                f'<span>📚 Enrolled Topics: <strong style="color: #a5b4fc;">{exam["topic_count"]}</strong></span>'
+                f'<span>⏱️ Total Workload: <strong style="color: #a5b4fc;">{exam["required_study_hours"]} hrs</strong></span>'
+                f'{target_badge}'
+                f'</div>'
+                f'</div>'
+            )
+            st.markdown(card_html, unsafe_allow_html=True)
 
     with tab_manage:
         st.markdown("### Set or Update an Examination Date")
@@ -101,7 +99,7 @@ def render_exam_schedule_page(student_id: int):
         with st.form("exam_form"):
             col1, col2 = st.columns(2)
             with col1:
-                exam_date = st.date_input("Examination Date *", value=curr_date or date.today(), min_value=date.today())
+                exam_date = st.date_input("Examination Date *", value=curr_date or date.today())
                 priority = st.selectbox("Exam Priority", options=SUBJECT_PRIORITIES, index=0)
             with col2:
                 target_score = st.number_input("Target Score / Percentage (Optional)", min_value=0.0, max_value=100.0, value=float(existing_exam.get("target_score") or 0.0) if existing_exam else 0.0, step=1.0)

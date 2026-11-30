@@ -104,25 +104,27 @@ def render_topics_page(student_id: int):
         for t in topics:
             diff = t.get("difficulty", "Medium")
             diff_badge = f"badge-{diff.lower().replace(' ', '-')}"
+            desc_part = f" • {t['description']}" if t.get('description') else ""
 
-            st.markdown(f"""
-            <div class="sp-card sp-card-compact" style="margin-bottom: 0.8rem;">
-                <div style="display: flex; justify-content: space-between; align-items: flex-start;">
-                    <div>
-                        <div style="display: flex; align-items: center; gap: 0.6rem;">
-                            <h4 style="margin: 0; color: #ffffff; font-size: 1.1rem;">{t['name']}</h4>
-                            <span class="badge {diff_badge}">{diff}</span>
-                            <span class="badge badge-low">{t.get('completion_status', 'Pending')}</span>
-                        </div>
-                        <p style="color: #94a3b8; font-size: 0.85rem; margin: 0.35rem 0 0 0;">
-                            Subject: <strong style="color: #e2e8f0;">{t.get('subject_name', '')}</strong> •
-                            Duration: <strong style="color: #a5b4fc;">{t['estimated_duration']} mins</strong> ({round(t['estimated_duration']/60.0, 1)}h)
-                            {f" • {t['description']}" if t.get('description') else ""}
-                        </p>
-                    </div>
-                </div>
-            </div>
-            """, unsafe_allow_html=True)
+            topic_html = (
+                f'<div class="sp-card sp-card-compact" style="margin-bottom: 0.8rem;">'
+                f'<div style="display: flex; justify-content: space-between; align-items: flex-start;">'
+                f'<div>'
+                f'<div style="display: flex; align-items: center; gap: 0.6rem;">'
+                f'<h4 style="margin: 0; color: #ffffff; font-size: 1.1rem;">{t["name"]}</h4>'
+                f'<span class="badge {diff_badge}">{diff}</span>'
+                f'<span class="badge badge-low">{t.get("completion_status", "Pending")}</span>'
+                f'</div>'
+                f'<p style="color: #94a3b8; font-size: 0.85rem; margin: 0.35rem 0 0 0;">'
+                f'Subject: <strong style="color: #e2e8f0;">{t.get("subject_name", "")}</strong> • '
+                f'Duration: <strong style="color: #a5b4fc;">{t["estimated_duration"]} mins</strong> ({round(t["estimated_duration"]/60.0, 1)}h)'
+                f'{desc_part}'
+                f'</p>'
+                f'</div>'
+                f'</div>'
+                f'</div>'
+            )
+            st.markdown(topic_html, unsafe_allow_html=True)
 
             col_t_edit, col_t_del = st.columns([1, 1])
             with col_t_edit:

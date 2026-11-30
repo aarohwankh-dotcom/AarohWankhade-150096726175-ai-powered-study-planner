@@ -32,7 +32,7 @@ def render_subjects_page(student_id: int):
 
             with col2:
                 priority = st.selectbox("Priority Level", options=SUBJECT_PRIORITIES, index=1)
-                exam_date_input = st.date_input("Examination Date (Optional)", value=None, min_value=date.today())
+                exam_date_input = st.date_input("Examination Date (Optional)", value=None)
                 allow_past = st.checkbox("Allow past exam date (historical record)", value=False)
 
             submitted = st.form_submit_button("Create Subject", use_container_width=True, type="primary")
@@ -66,26 +66,23 @@ def render_subjects_page(student_id: int):
             priority = sub.get("priority", "Medium")
             badge_class = "badge-high" if priority == "High" else ("badge-medium" if priority == "Medium" else "badge-low")
 
+            card_html = (
+                f'<div class="sp-card" style="margin-bottom: 1rem;">'
+                f'<div style="display: flex; justify-content: space-between; align-items: flex-start;">'
+                f'<div><h3 style="margin: 0; font-size: 1.25rem; color: #ffffff;">{sub["name"]}</h3>'
+                f'<p style="color: #94a3b8; font-size: 0.9rem; margin: 0.35rem 0 0.75rem 0;">{sub["description"] or "No description provided."}</p></div>'
+                f'<span class="badge {badge_class}">{priority} Priority</span>'
+                f'</div>'
+                f'<div style="display: flex; flex-wrap: wrap; gap: 1.5rem; font-size: 0.85rem; color: #cbd5e1; border-top: 1px solid rgba(255,255,255,0.06); padding-top: 0.75rem;">'
+                f'<span>🗓️ Exam Date: <strong style="color: #a5b4fc;">{sub.get("exam_date") or "Not set"}</strong></span>'
+                f'<span>📚 Topics: <strong style="color: #a5b4fc;">{sub.get("total_topics", 0)}</strong></span>'
+                f'<span>⏱️ Total Study: <strong style="color: #a5b4fc;">{round(sub.get("total_estimated_minutes", 0)/60.0, 1)} hrs</strong></span>'
+                f'<span>🕒 Created: {sub.get("created_at", "")[:10]}</span>'
+                f'</div>'
+                f'</div>'
+            )
             with st.container():
-                st.markdown(f"""
-                <div class="sp-card" style="margin-bottom: 1rem;">
-                    <div style="display: flex; justify-content: space-between; align-items: flex-start;">
-                        <div>
-                            <h3 style="margin: 0; font-size: 1.25rem; color: #ffffff;">{sub['name']}</h3>
-                            <p style="color: #94a3b8; font-size: 0.9rem; margin: 0.35rem 0 0.75rem 0;">
-                                {sub['description'] or 'No description provided.'}
-                            </p>
-                        </div>
-                        <span class="badge {badge_class}">{priority} Priority</span>
-                    </div>
-                    <div style="display: flex; gap: 1.5rem; font-size: 0.85rem; color: #cbd5e1; border-top: 1px solid rgba(255,255,255,0.06); padding-top: 0.75rem;">
-                        <span>🗓️ Exam Date: <strong style="color: #a5b4fc;">{sub.get('exam_date') or 'Not set'}</strong></span>
-                        <span>📚 Topics: <strong style="color: #a5b4fc;">{sub.get('total_topics', 0)}</strong></span>
-                        <span>⏱️ Total Study: <strong style="color: #a5b4fc;">{round(sub.get('total_estimated_minutes', 0)/60.0, 1)} hrs</strong></span>
-                        <span>🕒 Created: {sub.get('created_at', '')[:10]}</span>
-                    </div>
-                </div>
-                """, unsafe_allow_html=True)
+                st.markdown(card_html, unsafe_allow_html=True)
 
                 col_edit, col_del = st.columns([1, 1])
                 with col_edit:

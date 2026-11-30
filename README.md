@@ -2,6 +2,8 @@
 > **AI-Powered Personalized Study Planning System**  
 > *Generate personalized, conflict-free study schedules based on subjects, exam deadlines, available study hours, and topic difficulty.*
 
+![StudyPilot AI Interactive Dashboard](assets/dashboard_preview.png)
+
 ---
 
 ## 📋 Course Submission Deliverables
